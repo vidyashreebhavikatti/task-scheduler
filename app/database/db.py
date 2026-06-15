@@ -1,23 +1,27 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 
-Database_url = "sqlite:///./data/scheduler.db"
+BASE_DIR = "/Users/varunkumarbhavikatti/my_stuff/task-scheduler"
 
-engine = create_engine(Database_url,
+DATABASE_URL = f"sqlite:///{BASE_DIR}/data/scheduler.db"
+
+# Database_url = "sqlite:///./data/scheduler.db"
+
+engine = create_engine(DATABASE_URL,
                        connect_args = {
                            "check_same_thread":False}
                            )
 
 session_local = sessionmaker(
-    auto_commit = False,
-    auto_flush = False,
+    autocommit = False,
+    autoflush = False,
     bind = engine
 )
 
-base = declarative_base
+Base = declarative_base()
 
 def get_db():
-    db = session_local
+    db = session_local()
     try:
         yield db
     finally:
